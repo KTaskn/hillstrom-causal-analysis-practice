@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  analysis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: instacart-analysis
+    volumes:
+      # Mount local directories to container
+      - ./data:/app/data
+      - ./scripts:/app/scripts
+      - ./outputs:/app/outputs
+      - ./results:/app/results
+      # Mount for Kaggle credentials (if exists)
+      - ~/.kaggle:/root/.kaggle:ro
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    command: tail -f /dev/null
