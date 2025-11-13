@@ -1,6 +1,6 @@
-# Instacart Market Basket Analysis 学習TODO
+# Hillstrom: The MineThatData E-Mail Analytics And Data Mining Challenge 学習TODO
 
-『効果検証入門』をベースに、Instacart Market Basket Analysisデータセットを使って因果推論を学ぶためのTODOリストです。
+『効果検証入門』をベースに、Hillstrom: The MineThatData E-Mail Analytics And Data Mining Challengeデータセットを使って因果推論を学ぶためのTODOリストです。
 
 ---
 

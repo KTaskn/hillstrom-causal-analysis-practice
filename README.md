@@ -1,4 +1,4 @@
-# Instacart Market Basket Analysis
+# Hillstrom: The MineThatData E-Mail Analytics And Data Mining Challenge
 
 データサイエンスと因果推論の学習プロジェクト。『効果検証入門』を参考に、E-Mail Analyticsデータセットを使用した各種分析手法を実践します。
 
