@@ -18,6 +18,7 @@ services:
     stdin_open: true
     tty: true
     environment:
+      - PYTHONPATH=/app
       - PYTHONUNBUFFERED=1
       - PYTHONDONTWRITEBYTECODE=1
     command: tail -f /dev/null

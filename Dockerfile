@@ -28,6 +28,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 RUN mkdir -p /app/data /app/scripts /app/outputs /app/results
 
 # Set environment variables
+ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
