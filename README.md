@@ -75,6 +75,77 @@ if __name__ == "__main__":
 docker-compose exec analysis python scripts/01_new_analysis/your_script.py
 ```
 
+## JupyterLabでのインタラクティブ分析
+
+### 起動とアクセス
+
+Docker環境を起動すると、JupyterLabが自動的に起動します：
+
+```bash
+docker-compose up -d --build
+```
+
+ブラウザで以下のURLにアクセス：
+```
+http://localhost:8888
+```
+
+認証トークンは不要で、そのままアクセスできます（ローカル開発専用設定）。
+
+### Notebookファイルの配置
+
+Notebookファイルは各分析ディレクトリ内に作成してください：
+
+```
+scripts/
+├── utils/
+│   ├── __init__.py
+│   └── loader.py
+├── 00_summary/
+│   ├── __init__.py
+│   ├── summarize.py          # Pythonスクリプト
+│   └── analysis.ipynb        # Jupyter Notebook
+└── 01_rct/
+    └── experiment.ipynb      # Jupyter Notebook
+```
+
+### Notebook内でのインポート
+
+Notebookでも同じimport構文が使えます：
+
+```python
+from scripts.utils.loader import load
+
+# データを読み込む
+df = load()
+
+# データの確認
+df.head()
+```
+
+### スクリプト実行（従来通り）
+
+JupyterLabのターミナル機能を使ってスクリプトを実行することもできます：
+
+1. JupyterLabのメニューから「File」→「New」→「Terminal」を選択
+2. ターミナルで以下のコマンドを実行：
+
+```bash
+python scripts/00_summary/summarize.py
+```
+
+または、ホストマシンから実行：
+
+```bash
+docker-compose exec analysis python scripts/00_summary/summarize.py
+```
+
+### 注意事項
+
+- **セキュリティ**: トークン認証を無効化しているため、外部ネットワークに公開しないでください
+- **Notebookの管理**: 大きなNotebookファイルは、Gitコミット前に「Edit」→「Clear All Outputs」で出力をクリアすることを推奨
+- **.ipynb_checkpoints**: 自動保存ファイルはGitで管理されません（.gitignoreで除外済み）
+
 ## 技術仕様
 
 - Python 3.11

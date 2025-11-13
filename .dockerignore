@@ -49,9 +49,8 @@ results/
 *.pdf
 *.html
 
-# Jupyter (in case any notebook files are added)
+# Jupyter
 .ipynb_checkpoints/
-*.ipynb
 
 # IDE
 .vscode/
